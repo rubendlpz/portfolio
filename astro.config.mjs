@@ -1,6 +1,8 @@
 import { defineConfig } from 'astro/config';
 
+const enGitHub = process.env.GITHUB_ACTIONS === 'true';
+
 export default defineConfig({
-  // Cuando tengas dominio, descomentá esta línea: la imagen para compartir lo necesita
-  // site: 'https://tudominio.com',
+  site: enGitHub ? 'https://rubendlpz.github.io' : undefined,
+  base: enGitHub ? '/portfolio' : '/',
 });
