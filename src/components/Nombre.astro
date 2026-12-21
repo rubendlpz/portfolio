@@ -199,7 +199,7 @@ const resto = proyectos.filter((p) => p !== destacado);
     const saltar = () => raiz.classList.remove('primera-vez');
     addEventListener('keydown', (e) => { if (e.key === 'Escape') saltar(); });
     addEventListener('pointerdown', saltar, { once: true });
-    setTimeout(saltar, 1800);
+    setTimeout(saltar, 2600);
   }
 </script>
 
@@ -327,17 +327,17 @@ const resto = proyectos.filter((p) => p !== destacado);
     .btn:active { transform: none; }
   }
 
-  /* Transición inicial (~0,8 s): el logo aparece en el centro, viaja hasta su lugar en la barra y revela el nombre */
+  /* Transición inicial (~1,4 s): el logo aparece en el centro, viaja hasta su lugar en la barra y revela el nombre */
   .capa { display: none; position: fixed; inset: 0; z-index: 20; pointer-events: none; background-color: var(--bg);
     background-image: linear-gradient(var(--grid) 1px, transparent 1px), linear-gradient(90deg, var(--grid) 1px, transparent 1px); background-size: 44px 44px; }
   .viaje { display: none; position: fixed; z-index: 21; left: calc(50% - 57.8px); top: calc(50% - 36px); width: 115.6px; height: 72px; pointer-events: none; transform-origin: center; }
-  :global(html.primera-vez) .capa { display: block; animation: capa-fade 450ms ease 250ms forwards; }
-  :global(html.primera-vez) .viaje { display: block; animation: logo-entra 280ms cubic-bezier(0.2, 0.8, 0.2, 1) backwards, logo-viaja 450ms cubic-bezier(0.7, 0, 0.2, 1) 250ms forwards, viaje-fuera 1ms linear 700ms forwards; }
+  :global(html.primera-vez) .capa { display: block; animation: capa-fade 550ms ease 650ms forwards; }
+  :global(html.primera-vez) .viaje { display: block; animation: logo-entra 450ms cubic-bezier(0.2, 0.8, 0.2, 1) backwards, logo-viaja 550ms cubic-bezier(0.7, 0, 0.2, 1) 650ms forwards, viaje-fuera 1ms linear 1200ms forwards; }
   /* El logo real de la barra espera a que el que viaja llegue */
-  :global(html.primera-vez header .brand img) { animation: aparece 1ms linear 700ms backwards; }
-  :global(html.primera-vez) h1 span { animation: nombre-sube 700ms cubic-bezier(0.16, 1, 0.3, 1) 400ms backwards; }
-  :global(html.primera-vez) h1 .segundo { animation-delay: 520ms; }
-  :global(html.primera-vez) .rol, :global(html.primera-vez) .intro { animation: aparece 600ms ease-out 600ms backwards; }
+  :global(html.primera-vez header .brand img) { animation: aparece 1ms linear 1200ms backwards; }
+  :global(html.primera-vez) h1 span { animation: nombre-sube 800ms cubic-bezier(0.16, 1, 0.3, 1) 800ms backwards; }
+  :global(html.primera-vez) h1 .segundo { animation-delay: 950ms; }
+  :global(html.primera-vez) .rol, :global(html.primera-vez) .intro { animation: aparece 650ms ease-out 1100ms backwards; }
   @keyframes capa-fade { to { opacity: 0; } }
   @keyframes logo-entra { from { clip-path: inset(0 100% 0 0); } }
   @keyframes logo-viaja { to { transform: translate(var(--dx, 0px), var(--dy, 0px)) scale(var(--s, 1)); } }
