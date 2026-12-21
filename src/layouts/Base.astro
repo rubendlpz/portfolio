@@ -1,0 +1,50 @@
+---
+import '@fontsource-variable/sora';
+import '../styles/global.css';
+import Nav from '../components/Nav.astro';
+import { site } from '../data/site';
+
+interface Props { title: string; description: string; current?: string; noindex?: boolean }
+const { title, description, current, noindex = false } = Astro.props;
+// Las redes exigen una dirección completa: se arma cuando astro.config.mjs tenga "site"
+const compartir = Astro.site ? new URL('/og.png', Astro.site).href : '/og.png';
+---
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:type" content="website" />
+    <meta property="og:image" content={compartir} />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content={`${site.name}, desarrollador full-stack`} />
+    <meta name="twitter:card" content="summary_large_image" />
+    {noindex && <meta name="robots" content="noindex" />}
+    <meta name="theme-color" content="#0d1117" />
+    <link rel="icon" href="/marca/verde/favicon.png" type="image/png" />
+    <link rel="apple-touch-icon" href="/marca/verde/apple-touch-icon.png" />
+    <slot name="head" />
+  </head>
+  <body>
+    <a href="#contenido" class="saltar">Saltar al contenido</a>
+    <Nav current={current} />
+    <main id="contenido" tabindex="-1"><slot /></main>
+    <footer>
+      <div class="wrap pie">
+        <img src="/marca/verde/logo.webp" alt="" width="147" height="48" loading="lazy" />
+        <p class="muted small">© {new Date().getFullYear()} {site.name}</p>
+      </div>
+    </footer>
+  </body>
+</html>
+
+<style>
+  footer { border-top: 1px solid var(--line); }
+  .pie { display: flex; flex-wrap: wrap; gap: 1rem 2rem; justify-content: space-between; align-items: center; padding-block: 2rem 2.5rem; }
+  .pie img { height: 48px; width: auto; }
+</style>

@@ -1,0 +1,80 @@
+---
+import { site } from '../data/site';
+
+interface Props { current?: string }
+const { current } = Astro.props;
+const links = [
+  { id: 'proyectos', label: 'Proyectos' },
+  { id: 'experiencia', label: 'Experiencia' },
+  { id: 'herramientas', label: 'Herramientas' },
+  { id: 'servicios', label: 'Servicios' },
+];
+const cta = 'Contacto';
+---
+<header>
+  <nav class="wrap bar" aria-label="Principal">
+    <a href="/" class="brand press" aria-label={site.name}>
+      <img src="/marca/verde/isotipo.webp" alt="" width="61" height="38" />
+    </a>
+    <div class="links">
+      {links.map((l) => (
+        <a href={`/#${l.id}`} class="navlink press" data-section={l.id} aria-current={current === l.id ? 'true' : undefined}>{l.label}</a>
+      ))}
+      <a href="/#contacto" class="btn cta">{cta}</a>
+    </div>
+    <button class="menu-btn press" popovertarget="menu" aria-label="Abrir menú">
+      <svg width="22" height="22" viewBox="0 0 22 22" aria-hidden="true"><path d="M3 6h16M3 11h16M3 16h16" stroke="currentColor" stroke-width="2" stroke-linecap="round" /></svg>
+    </button>
+  </nav>
+  <div id="menu" class="menu" popover>
+    {links.map((l) => <a href={`/#${l.id}`} data-section={l.id}>{l.label}</a>)}
+    <a href="/#contacto" class="btn">{cta}</a>
+  </div>
+</header>
+
+<script>
+  const menu = document.getElementById('menu');
+  menu?.querySelectorAll('a').forEach((a) => a.addEventListener('click', () => menu.hidePopover()));
+  // Safari en iOS solo aplica :active si existe un listener de toque
+  document.addEventListener('touchstart', () => {}, { passive: true });
+
+  // Orientación: marca en el menú la sección que se está leyendo
+  const sections = document.querySelectorAll('main section[id]');
+  if (sections.length) {
+    const links = document.querySelectorAll<HTMLAnchorElement>('[data-section]');
+    const visible = new Set<string>();
+    const observer = new IntersectionObserver((entries) => {
+      for (const e of entries) e.isIntersecting ? visible.add(e.target.id) : visible.delete(e.target.id);
+      const active = [...sections].find((s) => visible.has(s.id))?.id;
+      links.forEach((a) => a.dataset.section === active ? a.setAttribute('aria-current', 'true') : a.removeAttribute('aria-current'));
+    }, { rootMargin: '-35% 0px -55% 0px' });
+    sections.forEach((s) => observer.observe(s));
+  }
+</script>
+
+<style>
+  /* Barra opaca y única para todas las páginas */
+  header { position: sticky; top: 0; z-index: 10; background: var(--bg); border-bottom: 1px solid var(--line); view-transition-name: site-header; }
+  .bar { min-height: 4.75rem; display: flex; align-items: center; justify-content: space-between; gap: 1rem; }
+  .brand { display: flex; align-items: center; min-height: 2.75rem; transition: transform 100ms ease-out; }
+  .brand img { height: 38px; width: auto; }
+  .links { display: flex; align-items: center; gap: 0.25rem; }
+  .navlink { display: inline-flex; align-items: center; min-height: 2.75rem; padding: 0 0.875rem; border-radius: 8px; color: var(--text); text-decoration: none; font-size: 0.9375rem; font-weight: 600; transition: transform 100ms ease-out, background-color 160ms ease-out; }
+  .navlink[aria-current] { background: var(--surface); }
+  @media (hover: hover) { .navlink:hover { background: var(--surface); } }
+  .cta { min-height: 2.75rem; padding: 0 1.25rem; margin-left: 0.75rem; }
+
+  .menu-btn { display: none; place-items: center; width: 2.75rem; height: 2.75rem; flex: none; border: 1px solid var(--line); border-radius: 8px; background: var(--bg); color: var(--text); cursor: pointer; transition: transform 100ms ease-out; }
+  .menu { position: fixed; inset: 4.75rem 0 auto 0; width: 100%; max-height: calc(100dvh - 4.75rem); overflow-y: auto; margin: 0; padding: 0.5rem 1.25rem 1.25rem; border: 0; border-bottom: 1px solid var(--line); background: var(--bg); color: var(--text); opacity: 0; transition: opacity 160ms ease-out, display 160ms allow-discrete, overlay 160ms allow-discrete; }
+  .menu:popover-open { display: flex; flex-direction: column; gap: 0.25rem; opacity: 1; }
+  @starting-style { .menu:popover-open { opacity: 0; } }
+  .menu a:not(.btn) { flex: none; padding: 0.75rem; border-radius: 8px; color: var(--text); text-decoration: none; font-weight: 600; font-size: 1.125rem; }
+  .menu a:not(.btn):active, .menu a[aria-current] { background: var(--surface); }
+  .menu .btn { flex: none; margin-top: 0.5rem; }
+
+  @media (max-width: 52rem) {
+    .links { display: none; }
+    .menu-btn { display: grid; }
+  }
+  @media (min-width: 52.01rem) { .menu:popover-open { display: none; } }
+</style>
