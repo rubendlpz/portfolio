@@ -388,7 +388,9 @@ const resto = proyectos.filter((p) => p !== destacado);
   .invitacion { max-width: 28rem; margin-top: 2rem; font-size: 1.125rem; }
   .acciones { display: flex; flex-wrap: wrap; gap: 0.75rem; margin-top: 1.5rem; }
   .acciones .btn { min-height: 3.25rem; padding-inline: 1.75rem; font-size: 1rem; }
-  .acciones .icono, .correo .icono { width: 3.25rem; min-height: 3.25rem; padding: 0; }
+  /* Íconos de contacto: sin borde, con una superficie sutil que cambia al pasar el cursor */
+  .acciones .icono, .correo .icono { width: 3.25rem; min-height: 3.25rem; padding: 0; border: 0; background: var(--bg); color: var(--text); }
+  @media (hover: hover) { .acciones .icono:hover, .correo .icono:hover { background: var(--line); } }
 
   @media (max-width: 45rem) {
     .destacado, .fila, .trayectoria, .grupo, .ofertas { grid-template-columns: 1fr; }
