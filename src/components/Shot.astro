@@ -1,11 +1,13 @@
 ---
+import { ruta } from '../data/enlaces';
+
 interface Props { src?: string; alt: string; ratio?: string; name?: string; eager?: boolean }
 const { src, alt, ratio = '16 / 10', name, eager = false } = Astro.props;
 ---
 <div class="shot" style={`aspect-ratio:${ratio};${name ? `view-transition-name:${name}` : ''}`}>
-  {src ? <img src={src} alt={alt} loading={eager ? 'eager' : 'lazy'} fetchpriority={eager ? 'high' : undefined} /> : (
+  {src ? <img src={ruta(src)} alt={alt} loading={eager ? 'eager' : 'lazy'} fetchpriority={eager ? 'high' : undefined} /> : (
     <div class="cover">
-      <img class="marca" src="/marca/verde/isotipo.webp" alt="" width="96" height="60" />
+      <img class="marca" src={ruta('/marca/verde/isotipo.webp')} alt="" width="96" height="60" />
       {import.meta.env.DEV && <span>Falta: {alt}</span>}
     </div>
   )}

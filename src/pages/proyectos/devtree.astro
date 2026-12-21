@@ -3,14 +3,14 @@ import Base from '../../layouts/Base.astro';
 import Shot from '../../components/Shot.astro';
 import { site } from '../../data/site';
 import { proyectos } from '../../data/proyectos';
-import { externo } from '../../data/enlaces';
+import { externo, ruta } from '../../data/enlaces';
 
 const demo = proyectos.find((p) => p.id === 'devtree')!.demo;
 ---
 <Base title={`DevTree · ${site.name}`} description="Caso de estudio de DevTree: una plataforma para reunir tus redes sociales en un solo enlace." current="proyectos">
   <div class="head">
     <div class="wrap inner">
-      <a href="/#proyectos" class="link">Volver a proyectos</a>
+      <a href={ruta('/#proyectos')} class="link">Volver a proyectos</a>
       <h1 class="display title">DevTree</h1>
       <p class="lead sub">Una plataforma para reunir tus redes sociales en un solo enlace.</p>
       <dl class="meta">
@@ -65,7 +65,7 @@ const demo = proyectos.find((p) => p.id === 'devtree')!.demo;
   <div class="next">
     <div class="wrap inner">
       <span class="muted small">Siguiente proyecto</span>
-      <a href="/#bicicletas" class="h3 nextlink press">Demanda de bicicletas con machine learning</a>
+      <a href={ruta('/#bicicletas')} class="h3 nextlink press">Demanda de bicicletas con machine learning</a>
     </div>
   </div>
 </Base>

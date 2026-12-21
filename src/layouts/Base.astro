@@ -3,11 +3,13 @@ import '@fontsource-variable/sora';
 import '../styles/global.css';
 import Nav from '../components/Nav.astro';
 import { site } from '../data/site';
+import { ruta } from '../data/enlaces';
 
 interface Props { title: string; description: string; current?: string; noindex?: boolean }
 const { title, description, current, noindex = false } = Astro.props;
 // Las redes exigen una dirección completa: se arma cuando astro.config.mjs tenga "site"
-const compartir = Astro.site ? new URL('/og.png', Astro.site).href : '/og.png';
+const imagen = ruta('/og.png');
+const compartir = Astro.site ? new URL(imagen, Astro.site).href : imagen;
 ---
 <!doctype html>
 <html lang="es">
@@ -26,8 +28,8 @@ const compartir = Astro.site ? new URL('/og.png', Astro.site).href : '/og.png';
     <meta name="twitter:card" content="summary_large_image" />
     {noindex && <meta name="robots" content="noindex" />}
     <meta name="theme-color" content="#0d1117" />
-    <link rel="icon" href="/marca/verde/favicon.png" type="image/png" />
-    <link rel="apple-touch-icon" href="/marca/verde/apple-touch-icon.png" />
+    <link rel="icon" href={ruta('/marca/verde/favicon.png')} type="image/png" />
+    <link rel="apple-touch-icon" href={ruta('/marca/verde/apple-touch-icon.png')} />
     <slot name="head" />
   </head>
   <body>
@@ -36,7 +38,7 @@ const compartir = Astro.site ? new URL('/og.png', Astro.site).href : '/og.png';
     <main id="contenido" tabindex="-1"><slot /></main>
     <footer>
       <div class="wrap pie">
-        <img src="/marca/verde/logo.webp" alt="" width="147" height="48" loading="lazy" />
+        <img src={ruta('/marca/verde/logo.webp')} alt="" width="147" height="48" loading="lazy" />
         <p class="muted small">© {new Date().getFullYear()} {site.name}</p>
       </div>
     </footer>

@@ -1,5 +1,6 @@
 ---
 import { site } from '../data/site';
+import { ruta } from '../data/enlaces';
 
 interface Props { current?: string }
 const { current } = Astro.props;
@@ -13,22 +14,22 @@ const cta = 'Contacto';
 ---
 <header>
   <nav class="wrap bar" aria-label="Principal">
-    <a href="/" class="brand press" aria-label={site.name}>
-      <img src="/marca/verde/isotipo.webp" alt="" width="61" height="38" />
+    <a href={ruta('/')} class="brand press" aria-label={site.name}>
+      <img src={ruta('/marca/verde/isotipo.webp')} alt="" width="61" height="38" />
     </a>
     <div class="links">
       {links.map((l) => (
-        <a href={`/#${l.id}`} class="navlink press" data-section={l.id} aria-current={current === l.id ? 'true' : undefined}>{l.label}</a>
+        <a href={ruta(`/#${l.id}`)} class="navlink press" data-section={l.id} aria-current={current === l.id ? 'true' : undefined}>{l.label}</a>
       ))}
-      <a href="/#contacto" class="btn cta">{cta}</a>
+      <a href={ruta('/#contacto')} class="btn cta">{cta}</a>
     </div>
     <button class="menu-btn press" popovertarget="menu" aria-label="Abrir menú">
       <svg width="22" height="22" viewBox="0 0 22 22" aria-hidden="true"><path d="M3 6h16M3 11h16M3 16h16" stroke="currentColor" stroke-width="2" stroke-linecap="round" /></svg>
     </button>
   </nav>
   <div id="menu" class="menu" popover>
-    {links.map((l) => <a href={`/#${l.id}`} data-section={l.id}>{l.label}</a>)}
-    <a href="/#contacto" class="btn">{cta}</a>
+    {links.map((l) => <a href={ruta(`/#${l.id}`)} data-section={l.id}>{l.label}</a>)}
+    <a href={ruta('/#contacto')} class="btn">{cta}</a>
   </div>
 </header>
 

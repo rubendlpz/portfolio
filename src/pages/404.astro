@@ -1,6 +1,7 @@
 ---
 import Base from '../layouts/Base.astro';
 import { site } from '../data/site';
+import { ruta } from '../data/enlaces';
 ---
 <Base title={`Página no encontrada · ${site.name}`} description="Esta dirección no existe." noindex>
   <div class="wrap error">
@@ -8,8 +9,8 @@ import { site } from '../data/site';
     <h1 class="h2">Esta página no existe.</h1>
     <p class="lead">Puede que el enlace esté mal escrito o que la página se haya movido.</p>
     <div class="row">
-      <a href="/" class="btn">Volver al inicio</a>
-      <a href="/#proyectos" class="link">Ver proyectos</a>
+      <a href={ruta('/')} class="btn">Volver al inicio</a>
+      <a href={ruta('/#proyectos')} class="link">Ver proyectos</a>
     </div>
   </div>
 </Base>

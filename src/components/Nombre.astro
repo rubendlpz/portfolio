@@ -2,7 +2,7 @@
 // Portada del portfolio: identidad "Nombre", tema Verde.
 import Base from '../layouts/Base.astro';
 import Icono from './Icono.astro';
-import { externo, siEsExterno } from '../data/enlaces';
+import { externo, siEsExterno, ruta } from '../data/enlaces';
 import { site } from '../data/site';
 import { proyectos } from '../data/proyectos';
 import { experiencia, herramientas, servicios } from '../data/contenido';
@@ -24,7 +24,7 @@ const resto = proyectos.filter((p) => p !== destacado);
     } catch (e) {}
   </script>
   <div class="capa" aria-hidden="true"></div>
-  <img class="viaje" src="/marca/verde/isotipo.webp" alt="" width="183" height="114" aria-hidden="true" />
+  <img class="viaje" src={ruta('/marca/verde/isotipo.webp')} alt="" width="183" height="114" aria-hidden="true" />
       <div class="hero cuadricula">
         <div class="wrap">
           <p class="rol"><span>Desarrollador full-stack</span><span>{site.location}</span></p>
@@ -47,15 +47,15 @@ const resto = proyectos.filter((p) => p !== destacado);
           </div>
           {destacado && (
             <article class="destacado" id={destacado.id}>
-              <a class="captura" href={destacado.href} tabindex="-1" aria-hidden="true">
-                <img src={destacado.imagen} alt="" width="1836" height="923" fetchpriority="high" />
+              <a class="captura" href={ruta(destacado.href)} tabindex="-1" aria-hidden="true">
+                <img src={ruta(destacado.imagen)} alt="" width="1836" height="923" fetchpriority="high" />
               </a>
               <div class="ficha">
                 <h3 class="nombre">{destacado.nombre}</h3>
                 <p>{destacado.resumen} {destacado.detalle}</p>
                 <p class="stack">{destacado.pasos.join(', ')}</p>
                 <div class="acciones">
-                  <a href={destacado.href} class="btn">{destacado.accion}</a>
+                  <a href={ruta(destacado.href)} class="btn">{destacado.accion}</a>
                   {destacado.demo && <a href={destacado.demo} class="enlace" {...externo}>Ver sitio en vivo<span class="solo-lector"> (se abre en otra pestaña)</span></a>}
                 </div>
               </div>
@@ -66,7 +66,7 @@ const resto = proyectos.filter((p) => p !== destacado);
               const Fila = p.href ? 'a' : 'div';
               return (
                 <li id={p.id}>
-                  <Fila class="fila" href={p.href || undefined} {...siEsExterno(p.href)}>
+                  <Fila class="fila" href={p.href ? ruta(p.href) : undefined} {...siEsExterno(p.href)}>
                     <span class="col">
                       <span class="nombre">{p.nombre}</span>
                       <span>{p.resumen} {p.detalle}</span>
@@ -88,7 +88,7 @@ const resto = proyectos.filter((p) => p !== destacado);
       <section id="experiencia" class="experiencia" aria-labelledby="t-experiencia">
         <div class="wrap">
           <h2 id="t-experiencia">Experiencia</h2>
-          {site.photo && <img class="foto" src={site.photo} alt={`Retrato de ${site.name}`} />}
+          {site.photo && <img class="foto" src={ruta(site.photo)} alt={`Retrato de ${site.name}`} />}
           <ol class="trayectoria">
             {experiencia.map((e) => (
               <li class:list={{ actual: e.actual }}>
