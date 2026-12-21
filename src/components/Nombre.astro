@@ -22,6 +22,14 @@ const resto = proyectos.filter((p) => p !== destacado);
       }
       sessionStorage.setItem('intro', '1');
     } catch (e) {}
+    // Aparición de bloques al llegar a ellos: solo si el navegador puede hacerlo y se acepta el movimiento
+    try {
+      if ('IntersectionObserver' in window && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
+        document.documentElement.classList.add('revela-js');
+        // Seguro: si el script principal no arranca, el contenido se muestra igual
+        setTimeout(function () { if (!window.revelaListo) document.documentElement.classList.remove('revela-js'); }, 3000);
+      }
+    } catch (e) {}
   </script>
   <div class="capa" aria-hidden="true"></div>
   <img class="viaje" src={ruta('/marca/verde/isotipo.webp')} alt="" width="183" height="114" aria-hidden="true" />
@@ -42,15 +50,15 @@ const resto = proyectos.filter((p) => p !== destacado);
       <section id="proyectos" aria-labelledby="t-proyectos">
         <div class="wrap">
           <div class="encabezado">
-            <h2 id="t-proyectos">Proyectos</h2>
-            <p>Una selección de trabajos propios. El código está en <a href={site.github} class="enlace" {...externo}>GitHub<span class="solo-lector"> (se abre en otra pestaña)</span></a>.</p>
+            <h2 id="t-proyectos" class="rev">Proyectos</h2>
+            <p class="rev">Una selección de trabajos propios. El código está en <a href={site.github} class="enlace" {...externo}>GitHub<span class="solo-lector"> (se abre en otra pestaña)</span></a>.</p>
           </div>
           {destacado && (
             <article class="destacado" id={destacado.id}>
-              <a class="captura" href={ruta(destacado.href)} tabindex="-1" aria-hidden="true">
+              <a class="captura rev" href={ruta(destacado.href)} tabindex="-1" aria-hidden="true">
                 <img src={ruta(destacado.imagen)} alt="" width="1836" height="923" fetchpriority="high" />
               </a>
-              <div class="ficha">
+              <div class="ficha rev">
                 <h3 class="nombre">{destacado.nombre}</h3>
                 <p>{destacado.resumen} {destacado.detalle}</p>
                 <p class="stack">{destacado.pasos.join(', ')}</p>
@@ -65,7 +73,7 @@ const resto = proyectos.filter((p) => p !== destacado);
             {resto.map((p) => {
               const Fila = p.href ? 'a' : 'div';
               return (
-                <li id={p.id}>
+                <li id={p.id} class="rev">
                   <Fila class="fila" href={p.href ? ruta(p.href) : undefined} {...siEsExterno(p.href)}>
                     <span class="col">
                       <span class="nombre">{p.nombre}</span>
@@ -87,11 +95,11 @@ const resto = proyectos.filter((p) => p !== destacado);
 
       <section id="experiencia" class="experiencia" aria-labelledby="t-experiencia">
         <div class="wrap">
-          <h2 id="t-experiencia">Experiencia</h2>
+          <h2 id="t-experiencia" class="rev">Experiencia</h2>
           {site.photo && <img class="foto" src={ruta(site.photo)} alt={`Retrato de ${site.name}`} />}
           <ol class="trayectoria">
             {experiencia.map((e) => (
-              <li class:list={{ actual: e.actual }}>
+              <li class:list={['rev', { actual: e.actual }]}>
                 <p class="cuando">{e.cuando}</p>
                 <h3>{e.que}</h3>
                 <p>{e.detalle}</p>
@@ -103,10 +111,10 @@ const resto = proyectos.filter((p) => p !== destacado);
 
       <section id="herramientas" aria-labelledby="t-herramientas">
         <div class="wrap">
-          <h2 id="t-herramientas">Herramientas</h2>
+          <h2 id="t-herramientas" class="rev">Herramientas</h2>
           <div class="grupos">
             {herramientas.map(([grupo, lista]) => (
-              <div class="grupo">
+              <div class="grupo rev">
                 <h3>{grupo}</h3>
                 <ul>
                   {lista.split(', ').map((h) => <li>{h}</li>)}
@@ -120,12 +128,12 @@ const resto = proyectos.filter((p) => p !== destacado);
       <section id="servicios" class="servicios" aria-labelledby="t-servicios">
         <div class="wrap">
           <div class="encabezado">
-            <h2 id="t-servicios">Qué puedo hacer por tu proyecto</h2>
-            <p>Trabajo de punta a punta: diseño, desarrollo, pruebas y puesta en marcha.</p>
+            <h2 id="t-servicios" class="rev">Qué puedo hacer por tu proyecto</h2>
+            <p class="rev">Trabajo de punta a punta: diseño, desarrollo, pruebas y puesta en marcha.</p>
           </div>
           <ul class="ofertas">
             {servicios.map(([titulo, texto]) => (
-              <li>
+              <li class="rev">
                 <h3>{titulo}</h3>
                 <p>{texto}</p>
               </li>
@@ -136,27 +144,48 @@ const resto = proyectos.filter((p) => p !== destacado);
 
       <section id="contacto" class="contacto cuadricula" aria-labelledby="t-contacto">
         <div class="wrap">
-          <h2 id="t-contacto"><span>¿Tenés una idea?</span> <span class="segundo">Llevémosla a la acción.</span></h2>
-          <p class="invitacion">{site.email ? 'Contame qué querés construir y te respondo por correo.' : 'Mirá mi código y en qué estoy trabajando.'}</p>
+          <h2 id="t-contacto" class="rev"><span>¿Tenés una idea?</span> <span class="segundo">Llevémosla a la acción.</span></h2>
+          <p class="invitacion rev">{site.email ? 'Contame qué querés construir y te respondo por correo.' : 'Mirá mi código y en qué estoy trabajando.'}</p>
           {site.email && (
-            <p class="correo">
+            <p class="correo rev">
               <a href={correo} class="direccion">{site.email.split('@')[0]}<wbr />@{site.email.split('@')[1]}</a>
-              <button type="button" class="btn btn-borde icono copiar" aria-label="Copiar correo" title="Copiar correo">
-                <span class="i-copiar"><Icono nombre="copiar" /></span>
-                <span class="i-check" hidden><Icono nombre="check" /></span>
-              </button>
               <span class="estado" role="status"></span>
             </p>
           )}
-          <div class="acciones">
+          <div class="acciones rev">
             {site.email
-              ? <><a href={site.github} class="btn btn-borde icono" aria-label="GitHub (se abre en otra pestaña)" title="GitHub" {...externo}><Icono nombre="github" /></a></>
+              ? <>
+                  <button type="button" class="btn btn-borde icono copiar" aria-label="Copiar correo" title="Copiar correo">
+                    <span class="i-copiar"><Icono nombre="copiar" /></span>
+                    <span class="i-check" hidden><Icono nombre="check" /></span>
+                  </button>
+                  <a href={site.github} class="btn btn-borde icono" aria-label="GitHub (se abre en otra pestaña)" title="GitHub" {...externo}><Icono nombre="github" /></a>
+                </>
               : <a href={site.github} class="btn btn-claro" {...externo}>Ver mi GitHub<span class="solo-lector"> (se abre en otra pestaña)</span></a>}
             {site.linkedin && <a href={site.linkedin} class="btn btn-borde icono" aria-label="LinkedIn (se abre en otra pestaña)" title="LinkedIn" {...externo}><Icono nombre="linkedin" /></a>}
           </div>
         </div>
       </section>
 </Base>
+
+<script>
+  if (document.documentElement.classList.contains('revela-js')) {
+    const io = new IntersectionObserver((entradas) => {
+      let orden = 0;
+      for (const e of entradas) {
+        if (!e.isIntersecting) continue;
+        const el = e.target as HTMLElement;
+        // Los que entran juntos aparecen en cascada
+        el.style.transitionDelay = `${orden++ * 90}ms`;
+        el.addEventListener('transitionend', () => { el.style.transitionDelay = ''; }, { once: true });
+        el.classList.add('visto');
+        io.unobserve(el);
+      }
+    }, { rootMargin: '0px 0px -8% 0px', threshold: 0.12 });
+    document.querySelectorAll('.rev').forEach((el) => io.observe(el));
+    (window as unknown as { revelaListo: boolean }).revelaListo = true;
+  }
+</script>
 
 <script>
   const copiar = document.querySelector<HTMLButtonElement>('.copiar');
@@ -249,7 +278,7 @@ const resto = proyectos.filter((p) => p !== destacado);
   .ficha .acciones { margin-top: 0.5rem; align-items: center; column-gap: 1.5rem; }
   .enlace:active { opacity: 0.7; }
 
-  .correo { display: flex; flex-wrap: wrap; align-items: center; gap: 0.75rem 1.25rem; margin-top: 1.5rem; }
+  .correo { position: relative; display: flex; flex-wrap: wrap; align-items: center; gap: 0.75rem 1.25rem; margin-top: 1.5rem; }
   .direccion { font-size: clamp(min(1.125rem, 5vw), 2.4vw, 1.75rem); font-weight: 700; overflow-wrap: anywhere; color: inherit; text-decoration: underline; text-decoration-color: var(--accent); text-decoration-thickness: 3px; text-underline-offset: 0.2em; }
   .direccion:active { opacity: 0.7; }
   /* Solo se ve si falla la copia; el éxito lo confirma el tilde y lo anuncia el lector de pantalla */
@@ -345,4 +374,23 @@ const resto = proyectos.filter((p) => p !== destacado);
   @keyframes nombre-sube { from { opacity: 0; transform: translateY(0.3em); } }
   @keyframes aparece { from { opacity: 0; } }
   @media (prefers-reduced-motion: reduce) { .capa, .viaje { display: none !important; } }
+
+  /* Movimiento con el desplazamiento: solo donde el navegador lo soporta y sin pedir menos movimiento.
+     Donde no existe, todo queda quieto y visible. */
+  @media (prefers-reduced-motion: no-preference) {
+    @supports (animation-timeline: scroll()) {
+      /* Al bajar, "Rubén" y "López" se separan hacia los lados */
+      .hero { overflow-x: clip; }
+      h1 span { animation: aparta-izq linear both; animation-timeline: scroll(root); animation-range: 0 50vh; }
+      h1 .segundo { animation-name: aparta-der; }
+      @keyframes aparta-izq { to { transform: translateX(-7vw); opacity: 0.3; } }
+      @keyframes aparta-der { to { transform: translateX(7vw); opacity: 0.3; } }
+    }
+  }
+
+  /* Cada bloque aparece una sola vez, la primera vez que se llega a él */
+  @media (prefers-reduced-motion: no-preference) {
+    :global(html.revela-js) .rev { transition: opacity 700ms ease-out, transform 800ms cubic-bezier(0.16, 1, 0.3, 1); }
+    :global(html.revela-js) .rev:not(.visto) { opacity: 0; transform: translateY(28px); }
+  }
 </style>
