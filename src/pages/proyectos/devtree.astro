@@ -1,0 +1,91 @@
+---
+import Base from '../../layouts/Base.astro';
+import Shot from '../../components/Shot.astro';
+import { site } from '../../data/site';
+import { proyectos } from '../../data/proyectos';
+import { externo } from '../../data/enlaces';
+
+const demo = proyectos.find((p) => p.id === 'devtree')!.demo;
+---
+<Base title={`DevTree · ${site.name}`} description="Caso de estudio de DevTree: una plataforma para reunir tus redes sociales en un solo enlace." current="proyectos">
+  <div class="head">
+    <div class="wrap inner">
+      <a href="/#proyectos" class="link">Volver a proyectos</a>
+      <h1 class="display title">DevTree</h1>
+      <p class="lead sub">Una plataforma para reunir tus redes sociales en un solo enlace.</p>
+      <dl class="meta">
+        <div><dt>Rol</dt><dd>Desarrollo full-stack</dd></div>
+        <div><dt>Tecnologías</dt><dd>React, Express, MongoDB</dd></div>
+        <div><dt>Año</dt><dd>2026</dd></div>
+        <div><dt>Sitio</dt><dd><a href={demo} class="link" {...externo}>Ver en vivo<span class="solo-lector"> (se abre en otra pestaña)</span></a></dd></div>
+        <div><dt>Código</dt><dd class="row">
+          <a href="https://github.com/rubendlpz/deploy_devtree_frontend" class="link" {...externo}>Frontend<span class="solo-lector"> (se abre en otra pestaña)</span></a>
+          <a href="https://github.com/rubendlpz/deploy_devtree_backend" class="link" {...externo}>Backend<span class="solo-lector"> (se abre en otra pestaña)</span></a>
+        </dd></div>
+      </dl>
+    </div>
+  </div>
+
+  <div class="wrap cover"><Shot src={site.shots.devtree} alt="Página de inicio de DevTree" ratio="1836 / 923" name="devtree-shot" eager /></div>
+
+  <div class="wrap">
+    <article>
+      <section>
+        <h2 class="h3">El desafío</h2>
+        <p>Quien usa varias redes suele tener un solo lugar para poner un enlace. DevTree reúne todos los perfiles en una página pública propia, con una dirección que cada persona elige.</p>
+      </section>
+      <section>
+        <h2 class="h3">Cómo lo resolví</h2>
+        <p>La aplicación tiene dos partes que se despliegan por separado: una interfaz en React y una API en Express que guarda los datos en MongoDB.</p>
+        <p>Cada persona elige su nombre de usuario, crea la cuenta, activa las redes que quiere mostrar, las ordena arrastrando y soltando, y completa su perfil con una descripción y una imagen. El resultado se publica en su propia dirección.</p>
+      </section>
+      <div class="shots">
+        <Shot src={site.shots.devtreeEditor} alt="Editor de enlaces de DevTree con la vista previa del perfil" ratio="1836 / 923" />
+        <Shot src={site.shots.devtreeAcceso} alt="Pantalla de inicio de sesión de DevTree" ratio="1836 / 923" />
+      </div>
+      <section>
+        <h2 class="h3">Decisiones técnicas</h2>
+        <ul>
+          <li>Contraseñas guardadas con hash de bcrypt, y sesiones con JSON Web Tokens en las rutas privadas.</li>
+          <li>Validación de cada formulario también en la API, con express-validator.</li>
+          <li>Imágenes subidas a Cloudinary: la base de datos guarda solo la dirección.</li>
+          <li>La página pública de cada persona no expone su correo ni su contraseña.</li>
+          <li>TanStack Query para los datos del servidor y dnd-kit para ordenar los enlaces.</li>
+        </ul>
+      </section>
+      {site.devtreeAprendizaje && (
+        <section>
+          <h2 class="h3">Qué aprendí</h2>
+          <p>{site.devtreeAprendizaje}</p>
+        </section>
+      )}
+    </article>
+  </div>
+
+  <div class="next">
+    <div class="wrap inner">
+      <span class="muted small">Siguiente proyecto</span>
+      <a href="/#bicicletas" class="h3 nextlink press">Demanda de bicicletas con machine learning</a>
+    </div>
+  </div>
+</Base>
+
+<style>
+  .head { background: linear-gradient(rgb(48 54 61 / 0.55) 1px, transparent 1px) 0 0 / 44px 44px, linear-gradient(90deg, rgb(48 54 61 / 0.55) 1px, transparent 1px) 0 0 / 44px 44px; position: relative; overflow: hidden; border-bottom: 1px solid var(--line); margin-top: -4.75rem; padding-top: 4.75rem; }
+  .head .inner { position: relative; display: flex; flex-direction: column; align-items: flex-start; gap: 1.25rem; padding-block: clamp(2rem, 5vw, 4rem) clamp(3rem, 7vw, 5.5rem); }
+  .title { view-transition-name: devtree-title; }
+  .sub { max-width: 38rem; }
+  .meta { width: 100%; max-width: 56rem; margin-top: 0.75rem; display: grid; grid-template-columns: repeat(auto-fit, minmax(11rem, 1fr)); gap: 1.25rem 2rem; font-size: 0.9375rem; }
+  .meta dt { color: var(--muted); margin-bottom: 0.25rem; }
+  .meta .link { padding: 0.625rem 0; margin-block: -0.625rem; }
+  .cover { padding-top: clamp(2.5rem, 6vw, 4.5rem); }
+  article { max-width: 47.5rem; display: flex; flex-direction: column; gap: 3.5rem; padding-block: clamp(3.5rem, 7vw, 6rem); font-size: 1.0625rem; line-height: 1.7; color: var(--text-2); }
+  article section { display: flex; flex-direction: column; gap: 0.875rem; }
+  article p, article li { max-width: 60ch; }
+  article h2 { color: var(--text); font-size: clamp(1.375rem, 2.4vw, 1.625rem); }
+  article ul { padding-left: 1.25rem; display: flex; flex-direction: column; gap: 0.625rem; }
+  .shots { display: flex; flex-direction: column; gap: 1.5rem; }
+  .next { border-top: 1px solid var(--line); }
+  .next .inner { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 1rem 2rem; padding-block: 2.5rem 3rem; }
+  .nextlink { display: inline-block; padding-block: 0.625rem; color: var(--text); text-decoration: none; transition: transform 100ms ease-out; }
+</style>
