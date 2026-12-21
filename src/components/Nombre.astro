@@ -1,0 +1,348 @@
+---
+// Portada del portfolio: identidad "Nombre", tema Verde.
+import Base from '../layouts/Base.astro';
+import Icono from './Icono.astro';
+import { externo, siEsExterno } from '../data/enlaces';
+import { site } from '../data/site';
+import { proyectos } from '../data/proyectos';
+import { experiencia, herramientas, servicios } from '../data/contenido';
+
+const titulo = `${site.name} · Desarrollador full-stack`;
+const descripcion = `Desarrollador full-stack en ${site.location}. Aplicaciones web y APIs, desde la interfaz hasta el despliegue.`;
+const correo = site.email ? `mailto:${site.email}?subject=${encodeURIComponent('Consulta desde tu portfolio')}` : '';
+const destacado = proyectos.find((p) => p.imagen);
+const resto = proyectos.filter((p) => p !== destacado);
+---
+<Base title={titulo} description={descripcion}>
+  <script is:inline slot="head">
+    // Transición inicial: solo en la primera visita de cada sesión, sin ancla y con movimiento normal
+    try {
+      if (!sessionStorage.getItem('intro') && !location.hash && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
+        document.documentElement.classList.add('primera-vez');
+      }
+      sessionStorage.setItem('intro', '1');
+    } catch (e) {}
+  </script>
+  <div class="capa" aria-hidden="true"></div>
+  <img class="viaje" src="/marca/verde/isotipo.webp" alt="" width="183" height="114" aria-hidden="true" />
+      <div class="hero cuadricula">
+        <div class="wrap">
+          <p class="rol"><span>Desarrollador full-stack</span><span>{site.location}</span></p>
+          <h1><span>Rubén</span> <span class="segundo">López</span></h1>
+          <div class="intro">
+            <p class="lema">{site.tagline}. Aplicaciones web y APIs, desde la interfaz hasta el despliegue.</p>
+            <p class="disponible">
+              <a href={site.email ? correo : '#contacto'} class="btn">{site.email ? 'Escribime' : 'Contacto'}</a>
+              {site.disponible && <span>{site.disponible}</span>}
+            </p>
+          </div>
+        </div>
+      </div>
+
+      <section id="proyectos" aria-labelledby="t-proyectos">
+        <div class="wrap">
+          <div class="encabezado">
+            <h2 id="t-proyectos">Proyectos</h2>
+            <p>Una selección de trabajos propios. El código está en <a href={site.github} class="enlace" {...externo}>GitHub<span class="solo-lector"> (se abre en otra pestaña)</span></a>.</p>
+          </div>
+          {destacado && (
+            <article class="destacado" id={destacado.id}>
+              <a class="captura" href={destacado.href} tabindex="-1" aria-hidden="true">
+                <img src={destacado.imagen} alt="" width="1836" height="923" fetchpriority="high" />
+              </a>
+              <div class="ficha">
+                <h3 class="nombre">{destacado.nombre}</h3>
+                <p>{destacado.resumen} {destacado.detalle}</p>
+                <p class="stack">{destacado.pasos.join(', ')}</p>
+                <div class="acciones">
+                  <a href={destacado.href} class="btn">{destacado.accion}</a>
+                  {destacado.demo && <a href={destacado.demo} class="enlace" {...externo}>Ver sitio en vivo<span class="solo-lector"> (se abre en otra pestaña)</span></a>}
+                </div>
+              </div>
+            </article>
+          )}
+          <ul class="lista">
+            {resto.map((p) => {
+              const Fila = p.href ? 'a' : 'div';
+              return (
+                <li id={p.id}>
+                  <Fila class="fila" href={p.href || undefined} {...siEsExterno(p.href)}>
+                    <span class="col">
+                      <span class="nombre">{p.nombre}</span>
+                      <span>{p.resumen} {p.detalle}</span>
+                    </span>
+                    <span class="pila">{p.pasos.join(', ')}</span>
+                    <span class="col tipo">
+                      <span>{p.tipo}</span>
+                      {p.accion && <span class="accion">{p.accion}</span>}
+                      {p.href.startsWith('http') && <span class="solo-lector"> (se abre en otra pestaña)</span>}
+                    </span>
+                  </Fila>
+                </li>
+              );
+            })}
+          </ul>
+        </div>
+      </section>
+
+      <section id="experiencia" class="experiencia" aria-labelledby="t-experiencia">
+        <div class="wrap">
+          <h2 id="t-experiencia">Experiencia</h2>
+          {site.photo && <img class="foto" src={site.photo} alt={`Retrato de ${site.name}`} />}
+          <ol class="trayectoria">
+            {experiencia.map((e) => (
+              <li class:list={{ actual: e.actual }}>
+                <p class="cuando">{e.cuando}</p>
+                <h3>{e.que}</h3>
+                <p>{e.detalle}</p>
+              </li>
+            ))}
+          </ol>
+        </div>
+      </section>
+
+      <section id="herramientas" aria-labelledby="t-herramientas">
+        <div class="wrap">
+          <h2 id="t-herramientas">Herramientas</h2>
+          <div class="grupos">
+            {herramientas.map(([grupo, lista]) => (
+              <div class="grupo">
+                <h3>{grupo}</h3>
+                <ul>
+                  {lista.split(', ').map((h) => <li>{h}</li>)}
+                </ul>
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      <section id="servicios" class="servicios" aria-labelledby="t-servicios">
+        <div class="wrap">
+          <div class="encabezado">
+            <h2 id="t-servicios">Qué puedo hacer por tu proyecto</h2>
+            <p>Trabajo de punta a punta: diseño, desarrollo, pruebas y puesta en marcha.</p>
+          </div>
+          <ul class="ofertas">
+            {servicios.map(([titulo, texto]) => (
+              <li>
+                <h3>{titulo}</h3>
+                <p>{texto}</p>
+              </li>
+            ))}
+          </ul>
+        </div>
+      </section>
+
+      <section id="contacto" class="contacto cuadricula" aria-labelledby="t-contacto">
+        <div class="wrap">
+          <h2 id="t-contacto"><span>¿Tenés una idea?</span> <span class="segundo">Llevémosla a la acción.</span></h2>
+          <p class="invitacion">{site.email ? 'Contame qué querés construir y te respondo por correo.' : 'Mirá mi código y en qué estoy trabajando.'}</p>
+          {site.email && (
+            <p class="correo">
+              <a href={correo} class="direccion">{site.email.split('@')[0]}<wbr />@{site.email.split('@')[1]}</a>
+              <button type="button" class="btn btn-borde icono copiar" aria-label="Copiar correo" title="Copiar correo">
+                <span class="i-copiar"><Icono nombre="copiar" /></span>
+                <span class="i-check" hidden><Icono nombre="check" /></span>
+              </button>
+              <span class="estado" role="status"></span>
+            </p>
+          )}
+          <div class="acciones">
+            {site.email
+              ? <><a href={site.github} class="btn btn-borde icono" aria-label="GitHub (se abre en otra pestaña)" title="GitHub" {...externo}><Icono nombre="github" /></a></>
+              : <a href={site.github} class="btn btn-claro" {...externo}>Ver mi GitHub<span class="solo-lector"> (se abre en otra pestaña)</span></a>}
+            {site.linkedin && <a href={site.linkedin} class="btn btn-borde icono" aria-label="LinkedIn (se abre en otra pestaña)" title="LinkedIn" {...externo}><Icono nombre="linkedin" /></a>}
+          </div>
+        </div>
+      </section>
+</Base>
+
+<script>
+  const copiar = document.querySelector<HTMLButtonElement>('.copiar');
+  const direccion = document.querySelector<HTMLElement>('.direccion');
+  const estado = document.querySelector<HTMLElement>('.estado');
+  copiar?.addEventListener('click', async () => {
+    try {
+      await navigator.clipboard.writeText(direccion!.textContent!.replace(/\s/g, ''));
+      estado!.classList.remove('error');
+      estado!.textContent = 'Correo copiado';
+      // El ícono confirma con un tilde y vuelve solo
+      copiar.querySelector<HTMLElement>('.i-copiar')!.hidden = true;
+      copiar.querySelector<HTMLElement>('.i-check')!.hidden = false;
+      setTimeout(() => {
+        copiar.querySelector<HTMLElement>('.i-copiar')!.hidden = false;
+        copiar.querySelector<HTMLElement>('.i-check')!.hidden = true;
+        estado!.textContent = '';
+      }, 2000);
+    } catch {
+      // Sin permiso para el portapapeles: se deja el correo seleccionado
+      getSelection()?.selectAllChildren(direccion!);
+      estado!.classList.add('error');
+      estado!.textContent = 'No se pudo copiar solo: quedó seleccionado para que lo copies';
+    }
+  });
+</script>
+
+<script>
+  const raiz = document.documentElement;
+  if (raiz.classList.contains('primera-vez')) {
+    // Hacia dónde viaja el logo: su lugar en la barra
+    const destino = document.querySelector<HTMLElement>('header .brand img');
+    const viaje = document.querySelector<HTMLElement>('.viaje');
+    if (destino && viaje) {
+      const d = destino.getBoundingClientRect();
+      viaje.style.setProperty('--dx', `${d.left + d.width / 2 - innerWidth / 2}px`);
+      viaje.style.setProperty('--dy', `${d.top + d.height / 2 - innerHeight / 2}px`);
+      viaje.style.setProperty('--s', String(d.height / 72));
+    }
+    const saltar = () => raiz.classList.remove('primera-vez');
+    addEventListener('keydown', (e) => { if (e.key === 'Escape') saltar(); });
+    addEventListener('pointerdown', saltar, { once: true });
+    setTimeout(saltar, 1800);
+  }
+</script>
+
+<style>
+  h1, h2, h3, p, ul, ol { margin: 0; padding: 0; }
+  ul, ol { list-style: none; }
+  h2 { font-size: clamp(min(2.25rem, 10vw), 6vw, 4.5rem); font-weight: 800; line-height: 1.05; letter-spacing: -0.03em; word-spacing: 0.06em; text-wrap: balance; }
+  h3 { line-height: 1.25; text-wrap: balance; }
+  section { padding-block: clamp(3.5rem, 8vw, 6.5rem); }
+  a:focus-visible, button:focus-visible { outline: 3px solid var(--accent); outline-offset: 3px; }
+
+  .btn-claro { background: var(--accent); color: var(--bg); }
+  .btn-borde { border: 2px solid var(--accent); cursor: pointer; font-family: inherit; background: transparent; border-color: var(--accent); color: var(--text); }
+  @media (hover: hover) {
+    .btn-claro:hover { background: var(--accent); opacity: 0.88; }
+    .btn-borde:hover { background: rgb(255 255 255 / 0.1); }
+  }
+
+  /* La cuadrícula fina viene de la referencia (vista previa de "Letterform Hero", 21st.dev) */
+  .cuadricula {
+    background-image:
+      linear-gradient(var(--grid) 1px, transparent 1px),
+      linear-gradient(90deg, var(--grid) 1px, transparent 1px);
+    background-size: 44px 44px;
+  }
+  .hero { color: var(--text); background-color: var(--bg); border-bottom: 1px solid var(--line); }
+  .contacto { --foco: var(--text); color: var(--text); background-color: var(--surface); }
+  .hero { padding-block: clamp(1.5rem, 4vh, 3rem); }
+  #proyectos { padding-top: clamp(2rem, 4vh, 3rem); }
+  .rol { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 0.5rem; font-size: 0.9375rem; }
+  h1 { margin-block: 0.75rem; font-size: clamp(min(4rem, 17vw), min(19vw, 19vh), 9rem); font-weight: 800; line-height: 0.98; letter-spacing: -0.04em; word-spacing: 0.06em; }
+  h1 span { display: block; }
+  .segundo { color: var(--accent); text-align: right; }
+  .contacto .segundo { color: var(--accent); }
+  .lema { max-width: 28rem; font-size: 1.125rem; }
+  /* En pantallas anchas el lema ocupa el hueco que deja "López" */
+  .disponible { display: flex; flex-wrap: wrap; align-items: center; gap: 0.75rem 1rem; margin-top: 1rem; font-weight: 600; }
+  @media (min-width: 56rem) { .intro { max-width: min(26rem, 38%); margin-top: -7rem; } }
+
+  .destacado { display: grid; grid-template-columns: 7fr 5fr; gap: 1.5rem 2.5rem; align-items: center; margin-bottom: 3rem; }
+  .captura { display: block; border: 1px solid var(--line); border-radius: 8px; overflow: hidden; view-transition-name: devtree-shot; }
+  .captura img { display: block; width: 100%; height: auto; }
+  .captura:active { opacity: 0.85; }
+  .ficha { display: flex; flex-direction: column; align-items: flex-start; gap: 1rem; min-width: 0; }
+  .ficha .nombre { view-transition-name: devtree-title; }
+  .stack { font-size: 0.9375rem; font-weight: 600; }
+  .ficha .acciones { margin-top: 0.5rem; align-items: center; column-gap: 1.5rem; }
+  .enlace:active { opacity: 0.7; }
+
+  .correo { display: flex; flex-wrap: wrap; align-items: center; gap: 0.75rem 1.25rem; margin-top: 1.5rem; }
+  .direccion { font-size: clamp(min(1.125rem, 5vw), 2.4vw, 1.75rem); font-weight: 700; overflow-wrap: anywhere; color: inherit; text-decoration: underline; text-decoration-color: var(--accent); text-decoration-thickness: 3px; text-underline-offset: 0.2em; }
+  .direccion:active { opacity: 0.7; }
+  /* Solo se ve si falla la copia; el éxito lo confirma el tilde y lo anuncia el lector de pantalla */
+  .estado:not(.error) { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+  .estado { font-size: 0.9375rem; }
+  .copiar [hidden] { display: none; }
+  .copiar span { display: grid; }
+
+  .encabezado { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: end; gap: 1.25rem 3rem; margin-bottom: 2rem; }
+  .encabezado h2 { max-width: 16ch; }
+  .encabezado p { max-width: 24rem; }
+  .enlace { display: inline-block; min-width: 2.75rem; padding-block: 0.625rem; margin-block: -0.625rem; color: inherit; font-weight: 700; text-decoration-color: var(--accent); text-decoration-thickness: 2px; text-underline-offset: 0.25em; }
+
+  .lista { border-top: 2px solid var(--text); }
+  .fila { display: grid; grid-template-columns: 1.5fr 1fr 12rem; align-items: start; gap: 0.75rem 2rem; padding: 1.75rem 0.75rem; color: inherit; text-decoration: none; transition: background-color 160ms ease-out; }
+  .lista li { border-bottom: 1px solid var(--line); }
+  a.fila:active { background: var(--line); }
+  @media (hover: hover) {
+    a.fila:hover { background: var(--surface); }
+    a.fila:hover:active { background: var(--line); }
+  }
+  .col { display: flex; flex-direction: column; gap: 0.5rem; }
+  .nombre { font-size: clamp(min(1.5rem, 8vw), 3.5vw, 2.5rem); font-weight: 700; line-height: 1.15; letter-spacing: -0.025em; }
+  .pila, .tipo, .col > span:not(.nombre) { font-size: 0.9375rem; }
+  .pila, .tipo { padding-top: 0.5rem; }
+  .tipo { text-align: right; font-weight: 600; }
+  .accion { text-decoration: underline; text-decoration-color: var(--accent); text-decoration-thickness: 2px; text-underline-offset: 0.3em; }
+
+  /* Experiencia: dos bloques plenos, el actual pesa más */
+  .experiencia { background: var(--surface); }
+  .foto { display: block; width: 10rem; aspect-ratio: 1; object-fit: cover; border-radius: 8px; margin-top: 2rem; }
+  .trayectoria { display: grid; grid-template-columns: 7fr 5fr; align-items: end; gap: 1rem; margin-top: 2.5rem; }
+  .trayectoria li { min-width: 0; display: flex; flex-direction: column; gap: 1rem; padding: clamp(1.25rem, 3.5vw, 2.5rem); border: 2px solid var(--line); border-radius: 8px; overflow-wrap: break-word; }
+  .trayectoria h3 { font-size: clamp(min(1.5rem, 8vw), 2.8vw, 2.25rem); font-weight: 700; letter-spacing: -0.025em; }
+  .trayectoria .actual { min-height: 22rem; justify-content: flex-end; border-color: var(--accent); background: var(--bg); color: var(--text); }
+  .actual h3 { font-size: clamp(min(1.75rem, 8vw), 4.5vw, 3.5rem); line-height: 1.1; }
+  .cuando { font-weight: 600; }
+  .actual .cuando { margin-bottom: auto; color: var(--accent); }
+
+  /* Herramientas: una fila compacta por grupo */
+  .grupos { margin-top: 1.75rem; }
+  .grupo { display: grid; grid-template-columns: 12rem 1fr; gap: 0.25rem 2rem; align-items: baseline; padding-block: 1rem; border-top: 1px solid var(--line); }
+  .grupo h3 { font-size: 0.9375rem; color: var(--accent); }
+  .grupo ul { display: flex; flex-wrap: wrap; column-gap: 0.4em; font-size: 1.125rem; }
+  .grupo li:not(:last-child)::after { content: ','; }
+
+  /* Servicios: bloque pleno partido por líneas finas */
+  .servicios { --foco: var(--bg); background: var(--accent); color: var(--bg); }
+  .ofertas { display: grid; grid-template-columns: 1fr 1fr; border-top: 2px solid var(--bg); }
+  .ofertas li { padding-block: 2rem 2.5rem; border-bottom: 1px solid rgb(13 17 23 / 0.45); }
+  .ofertas li:nth-child(odd) { padding-right: 2.5rem; border-right: 1px solid rgb(13 17 23 / 0.45); }
+  .ofertas li:nth-child(even) { padding-left: 2.5rem; }
+  .ofertas h3 { font-size: clamp(min(1.5rem, 7.5vw), 3.2vw, 2.5rem); font-weight: 800; letter-spacing: -0.025em; }
+  .ofertas p { max-width: 26rem; margin-top: 0.75rem; font-weight: 500; }
+
+  .contacto h2 { font-size: clamp(min(2.5rem, 11vw), 9vw, 7.5rem); line-height: 1; letter-spacing: -0.035em; word-spacing: 0.08em; }
+  .contacto h2 span { display: block; text-wrap: balance; }
+  .contacto h2 .segundo { margin-top: 0.15em; }
+  .invitacion { max-width: 28rem; margin-top: 2rem; font-size: 1.125rem; }
+  .acciones { display: flex; flex-wrap: wrap; gap: 0.75rem; margin-top: 1.5rem; }
+  .acciones .btn { min-height: 3.25rem; padding-inline: 1.75rem; font-size: 1rem; }
+  .acciones .icono, .correo .icono { width: 3.25rem; min-height: 3.25rem; padding: 0; }
+
+  @media (max-width: 45rem) {
+    .destacado, .fila, .trayectoria, .grupo, .ofertas { grid-template-columns: 1fr; }
+    .fila { padding-inline: 0.25rem; }
+    .pila, .tipo, .grupo h3 { padding-top: 0; }
+    .tipo { text-align: left; }
+    .trayectoria .actual { min-height: 0; }
+    .actual .cuando { margin-bottom: 0; }
+    .ofertas li:nth-child(n) { padding-inline: 0; border-right: 0; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .btn, .fila { transition: none; }
+    .btn:active { transform: none; }
+  }
+
+  /* Transición inicial (~0,8 s): el logo aparece en el centro, viaja hasta su lugar en la barra y revela el nombre */
+  .capa { display: none; position: fixed; inset: 0; z-index: 20; pointer-events: none; background-color: var(--bg);
+    background-image: linear-gradient(var(--grid) 1px, transparent 1px), linear-gradient(90deg, var(--grid) 1px, transparent 1px); background-size: 44px 44px; }
+  .viaje { display: none; position: fixed; z-index: 21; left: calc(50% - 57.8px); top: calc(50% - 36px); width: 115.6px; height: 72px; pointer-events: none; transform-origin: center; }
+  :global(html.primera-vez) .capa { display: block; animation: capa-fade 450ms ease 250ms forwards; }
+  :global(html.primera-vez) .viaje { display: block; animation: logo-entra 280ms cubic-bezier(0.2, 0.8, 0.2, 1) backwards, logo-viaja 450ms cubic-bezier(0.7, 0, 0.2, 1) 250ms forwards, viaje-fuera 1ms linear 700ms forwards; }
+  /* El logo real de la barra espera a que el que viaja llegue */
+  :global(html.primera-vez header .brand img) { animation: aparece 1ms linear 700ms backwards; }
+  :global(html.primera-vez) h1 span { animation: nombre-sube 700ms cubic-bezier(0.16, 1, 0.3, 1) 400ms backwards; }
+  :global(html.primera-vez) h1 .segundo { animation-delay: 520ms; }
+  :global(html.primera-vez) .rol, :global(html.primera-vez) .intro { animation: aparece 600ms ease-out 600ms backwards; }
+  @keyframes capa-fade { to { opacity: 0; } }
+  @keyframes logo-entra { from { clip-path: inset(0 100% 0 0); } }
+  @keyframes logo-viaja { to { transform: translate(var(--dx, 0px), var(--dy, 0px)) scale(var(--s, 1)); } }
+  @keyframes viaje-fuera { to { opacity: 0; } }
+  @keyframes nombre-sube { from { opacity: 0; transform: translateY(0.3em); } }
+  @keyframes aparece { from { opacity: 0; } }
+  @media (prefers-reduced-motion: reduce) { .capa, .viaje { display: none !important; } }
+</style>
