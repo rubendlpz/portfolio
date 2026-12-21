@@ -63,7 +63,8 @@ const cta = 'Contacto';
   .navlink { display: inline-flex; align-items: center; min-height: 2.75rem; padding: 0 0.875rem; border-radius: 8px; color: var(--text); text-decoration: none; font-size: 0.9375rem; font-weight: 600; transition: transform 100ms ease-out, background-color 160ms ease-out; }
   .navlink[aria-current] { background: var(--surface); }
   @media (hover: hover) { .navlink:hover { background: var(--surface); } }
-  .cta { min-height: 2.75rem; padding: 0 1.25rem; margin-left: 0.75rem; }
+  .cta { min-height: 2.75rem; padding: 0 1.25rem; margin-left: 0.75rem; background: transparent; color: var(--text); border: 2px solid var(--line); }
+  @media (hover: hover) { .cta:hover { background: var(--surface); border-color: var(--accent); } }
 
   .menu-btn { display: none; place-items: center; width: 2.75rem; height: 2.75rem; flex: none; border: 1px solid var(--line); border-radius: 8px; background: var(--bg); color: var(--text); cursor: pointer; transition: transform 100ms ease-out; }
   .menu { position: fixed; inset: 4.75rem 0 auto 0; width: 100%; max-height: calc(100dvh - 4.75rem); overflow-y: auto; margin: 0; padding: 0.5rem 1.25rem 1.25rem; border: 0; border-bottom: 1px solid var(--line); background: var(--bg); color: var(--text); opacity: 0; transition: opacity 160ms ease-out, display 160ms allow-discrete, overlay 160ms allow-discrete; }

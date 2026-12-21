@@ -389,8 +389,9 @@ const resto = proyectos.filter((p) => p !== destacado);
   .acciones { display: flex; flex-wrap: wrap; gap: 0.75rem; margin-top: 1.5rem; }
   .acciones .btn { min-height: 3.25rem; padding-inline: 1.75rem; font-size: 1rem; }
   /* Íconos de contacto: sin borde, con una superficie sutil que cambia al pasar el cursor */
-  .acciones .icono, .correo .icono { width: 3.25rem; min-height: 3.25rem; padding: 0; border: 0; background: var(--bg); color: var(--text); }
-  @media (hover: hover) { .acciones .icono:hover, .correo .icono:hover { background: var(--line); } }
+  .acciones .icono, .correo .icono { width: 3.25rem; min-height: 3.25rem; padding: 0; border: 0; background: color-mix(in srgb, var(--text) 14%, var(--surface)); color: var(--text); }
+  .acciones .icono:active, .correo .icono:active { transform: scale(0.96); }
+  @media (hover: hover) { .acciones .icono:hover, .correo .icono:hover { background: color-mix(in srgb, var(--text) 24%, var(--surface)); } }
 
   @media (max-width: 45rem) {
     .destacado, .fila, .trayectoria, .grupo, .ofertas { grid-template-columns: 1fr; }
@@ -433,8 +434,10 @@ const resto = proyectos.filter((p) => p !== destacado);
       .hero { overflow-x: clip; }
       h1 span { animation: aparta-izq linear both; animation-timeline: scroll(root); animation-range: 0 50vh; }
       h1 .segundo { animation-name: aparta-der; }
-      @keyframes aparta-izq { to { transform: translateX(-7vw); opacity: 0.3; } }
-      @keyframes aparta-der { to { transform: translateX(7vw); opacity: 0.3; } }
+      @keyframes aparta-izq { to { transform: translateX(calc(var(--desv) * -1)); opacity: 0.3; } }
+      @keyframes aparta-der { to { transform: translateX(var(--desv)); opacity: 0.3; } }
+      h1 span { --desv: 7vw; }
+      @media (max-width: 45rem) { h1 span { --desv: 3.5vw; } }
     }
   }
 
