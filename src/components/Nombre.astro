@@ -216,19 +216,67 @@ const resto = proyectos.filter((p) => p !== destacado);
 <script>
   const raiz = document.documentElement;
   if (raiz.classList.contains('primera-vez')) {
+    const inicio = performance.now();
+
     // Hacia dónde viaja el logo: su lugar en la barra
     const destino = document.querySelector<HTMLElement>('header .brand img');
-    const viaje = document.querySelector<HTMLElement>('.viaje');
-    if (destino && viaje) {
+    if (destino) {
       const d = destino.getBoundingClientRect();
-      viaje.style.setProperty('--dx', `${d.left + d.width / 2 - innerWidth / 2}px`);
-      viaje.style.setProperty('--dy', `${d.top + d.height / 2 - innerHeight / 2}px`);
-      viaje.style.setProperty('--s', String(d.height / 72));
+      raiz.style.setProperty('--dx', `${d.left + d.width / 2 - innerWidth / 2}px`);
+      raiz.style.setProperty('--dy', `${d.top + d.height / 2 - innerHeight / 2}px`);
+      raiz.style.setProperty('--s', String(d.height / 72));
     }
-    const saltar = () => raiz.classList.remove('primera-vez');
+
+    // Muelle críticamente amortiguado: sin rebote, y siempre arranca desde su valor actual y su velocidad
+    type Muelle = { x: number; v: number; to: number; respuesta: number; retraso: number; prop: string };
+    const muelles: Muelle[] = [
+      { x: 0, v: 0, to: 1, respuesta: 0.45, retraso: 0, prop: '--r' },   // el logo se revela
+      { x: 0, v: 0, to: 1, respuesta: 0.55, retraso: 600, prop: '--p' }, // viaja a la barra
+      { x: 1, v: 0, to: 0, respuesta: 0.5, retraso: 600, prop: '--c' },  // la cortina se va
+    ];
+
+    let terminado = false;
+    const fin = () => {
+      if (terminado) return;
+      terminado = true;
+      raiz.classList.remove('primera-vez');
+    };
+
+    // El nombre tiene animaciones CSS que terminan a los 1,8 s: no se corta antes
+    const cuandoPuedeTerminar = () => Math.max(0, 1800 - (performance.now() - inicio));
+
+    let ultimo = performance.now();
+    const paso = (ahora: number) => {
+      const dt = Math.min((ahora - ultimo) / 1000, 1 / 30);
+      ultimo = ahora;
+      let todos = true;
+      for (const m of muelles) {
+        if (ahora - inicio < m.retraso) { todos = false; continue; }
+        const w = (2 * Math.PI) / m.respuesta;
+        m.v += (-w * w * (m.x - m.to) - 2 * w * m.v) * dt;
+        m.x += m.v * dt;
+        if (Math.abs(m.x - m.to) < 0.0015 && Math.abs(m.v) < 0.01) { m.x = m.to; m.v = 0; }
+        else todos = false;
+        raiz.style.setProperty(m.prop, m.x.toFixed(4));
+      }
+      if (todos) setTimeout(fin, cuandoPuedeTerminar());
+      else requestAnimationFrame(paso);
+    };
+
+    // Tocar o Escape: no corta. Cada muelle se dirige al final desde donde está, con su velocidad.
+    const saltar = () => {
+      muelles[0].to = 1;
+      muelles[1].to = 1;
+      muelles[2].to = 0;
+      // Más rígido: llega rápido desde donde está. Cambiar la rigidez no cambia la posición ni la velocidad.
+      for (const m of muelles) { m.retraso = 0; m.respuesta = Math.min(m.respuesta, 0.3); }
+    };
     addEventListener('keydown', (e) => { if (e.key === 'Escape') saltar(); });
     addEventListener('pointerdown', saltar, { once: true });
-    setTimeout(saltar, 2600);
+
+    requestAnimationFrame(paso);
+    // Red de seguridad: si el navegador deja de animar, la página igual queda lista
+    setTimeout(fin, 6000);
   }
 </script>
 
@@ -360,17 +408,17 @@ const resto = proyectos.filter((p) => p !== destacado);
   .capa { display: none; position: fixed; inset: 0; z-index: 20; pointer-events: none; background-color: var(--bg);
     background-image: linear-gradient(var(--grid) 1px, transparent 1px), linear-gradient(90deg, var(--grid) 1px, transparent 1px); background-size: 44px 44px; }
   .viaje { display: none; position: fixed; z-index: 21; left: calc(50% - 57.8px); top: calc(50% - 36px); width: 115.6px; height: 72px; pointer-events: none; transform-origin: center; }
-  :global(html.primera-vez) .capa { display: block; animation: capa-fade 550ms ease 650ms forwards; }
-  :global(html.primera-vez) .viaje { display: block; animation: logo-entra 450ms cubic-bezier(0.2, 0.8, 0.2, 1) backwards, logo-viaja 550ms cubic-bezier(0.7, 0, 0.2, 1) 650ms forwards, viaje-fuera 1ms linear 1200ms forwards; }
-  /* El logo real de la barra espera a que el que viaja llegue */
-  :global(html.primera-vez header .brand img) { animation: aparece 1ms linear 1200ms backwards; }
+  /* Valores que mueve el script con muelles (--c cortina, --r revelado, --p recorrido). Así cualquier
+     interrupción sigue desde la posición actual, sin saltos. */
+  :global(html.primera-vez) .capa { display: block; opacity: var(--c, 1); }
+  :global(html.primera-vez) .viaje { display: block;
+    clip-path: inset(0 calc((1 - var(--r, 0)) * 100%) 0 0);
+    transform: translate(calc(var(--p, 0) * var(--dx, 0px)), calc(var(--p, 0) * var(--dy, 0px))) scale(calc(1 + var(--p, 0) * (var(--s, 1) - 1))); }
+  /* El logo real de la barra aparece cuando el que viaja llega */
+  :global(html.primera-vez header .brand img) { opacity: 0; }
   :global(html.primera-vez) h1 span { animation: nombre-sube 800ms cubic-bezier(0.16, 1, 0.3, 1) 800ms backwards; }
   :global(html.primera-vez) h1 .segundo { animation-delay: 950ms; }
   :global(html.primera-vez) .rol, :global(html.primera-vez) .intro { animation: aparece 650ms ease-out 1100ms backwards; }
-  @keyframes capa-fade { to { opacity: 0; } }
-  @keyframes logo-entra { from { clip-path: inset(0 100% 0 0); } }
-  @keyframes logo-viaja { to { transform: translate(var(--dx, 0px), var(--dy, 0px)) scale(var(--s, 1)); } }
-  @keyframes viaje-fuera { to { opacity: 0; } }
   @keyframes nombre-sube { from { opacity: 0; transform: translateY(0.3em); } }
   @keyframes aparece { from { opacity: 0; } }
   @media (prefers-reduced-motion: reduce) { .capa, .viaje { display: none !important; } }
