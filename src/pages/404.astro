@@ -1,0 +1,20 @@
+---
+import Base from '../layouts/Base.astro';
+import { site } from '../data/site';
+---
+<Base title={`Página no encontrada · ${site.name}`} description="Esta dirección no existe." noindex>
+  <div class="wrap error">
+    <p class="numero" aria-hidden="true">404</p>
+    <h1 class="h2">Esta página no existe.</h1>
+    <p class="lead">Puede que el enlace esté mal escrito o que la página se haya movido.</p>
+    <div class="row">
+      <a href="/" class="btn">Volver al inicio</a>
+      <a href="/#proyectos" class="link">Ver proyectos</a>
+    </div>
+  </div>
+</Base>
+
+<style>
+  .error { display: flex; flex-direction: column; align-items: flex-start; gap: 1.25rem; min-height: 70svh; justify-content: center; padding-block: 3rem; }
+  .numero { font-size: clamp(min(6rem, 30vw), 24vw, 15rem); font-weight: 800; line-height: 1; letter-spacing: -0.04em; color: var(--accent); }
+</style>
